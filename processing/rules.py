@@ -7,6 +7,8 @@ class Rules:
         df['review_issue_percent'] = df['review_issue_percent'].fillna(0)
         # nepřekračuje 100 %
         df['review_issue_percent'] = df['review_issue_percent'].clip(upper=100)
+        # Zaokrouhlení na 4 desetinná místa pro lepší čitelnost
+        df['review_issue_percent'] = df['review_issue_percent'].round(4)
         return df
 
     def has_delivery_issue(df):
@@ -34,6 +36,8 @@ class Rules:
         df['offer_availability_percent'] = df['offer_availability_percent'].fillna(0)
         # nepřekračuje 100 %
         df['offer_availability_percent'] = df['offer_availability_percent'].clip(upper=100)
+        # Zaokrouhlení na 4 desetinná místa pro lepší čitelnost
+        df['offer_availability_percent'] = df['offer_availability_percent'].round(4)
         return df
 
     def has_uncategorized_offer_issue_percent(df):
@@ -43,4 +47,6 @@ class Rules:
         df['uncategorized_offer_percent'] = df['uncategorized_offer_percent'].fillna(0)
         # nepřekračuje 100 %
         df['uncategorized_offer_percent'] = df['uncategorized_offer_percent'].clip(upper=100)
+        # Zaokrouhlení na 4 desetinná místa pro lepší čitelnost
+        df['uncategorized_offer_percent'] = df['uncategorized_offer_percent'].round(4)
         return df
